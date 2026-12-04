@@ -1,0 +1,57 @@
+h1.ueh{
+    color: blue;
+    text-align: center;
+    font-weight: bolder;
+    text-decoration: underline;
+    font-size: 30px;
+}
+
+#bit{
+    color: red;
+    text-align: right;
+    font-style: italic;
+    font-size: 15px;
+    border: 5px dotted #f8f24f;
+    border-radius: 27px;
+    background-color: grey;
+    opacity: 50%;
+}
+
+.my-text {
+  color: #a7dd3c;
+  background-color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 64px;
+  font-weight: bold;
+  text-shadow:
+    2px 0 0 #800040,
+    3px 2px 0 rgba(77, 0, 38, 0.5),
+    3px 0 3px #ff002b,
+    5px 0 3px #800015,
+    6px 2px 3px rgba(77, 0, 13, 0.5),
+    6px 0 9px #ff5500,
+    8px 0 9px #802a00,
+    9px 2px 9px rgba(77, 25, 0, 0.5),
+    9px 0 18px #ffd500,
+    11px 0 18px #806a00,
+    12px 2px 18px rgba(77, 66, 0, 0.5),
+    12px 0 30px #d4ff00,
+    14px 0 30px #6a8000,
+    15px 2px 30px rgba(64, 77, 0, 0.5),
+    15px 0 45px #80ff00,
+    17px 0 45px #408000,
+    17px 2px 45px rgba(38, 77, 0, 0.5);
+  padding: 40px 16px;
+  text-align: center;
+}
+
+body{
+    background: #D0E4F5 url("https://ueh.edu.vn/schools/college/images/logo/bit-header-logo.png") repeat fixed 0px 0px;
+    background-size: 30px;
+}
+
+ img{
+    width: 300px;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
