@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Labs Portfolio – Lữ Bích Hà</title>
+    <style>
+        :root {
+            --primary: #013379;
+            --accent: #3b82f6;
+            --bg-gradient: linear-gradient(135deg, #d1e8ff 0%, #eef6ff 45%, #f8fafc 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border: #dbeafe;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            padding: 32px 16px 48px;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(1, 51, 121, 0.06);
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #93c5fd;
+            background: #eff6ff;
+        }
+        .profile-info h1 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 6px;
+        }
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+        .github-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .github-btn:hover { background: var(--accent); }
+        h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0f2fe;
+        }
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 12px;
+        }
+        .lab-card {
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px;
+            background: #f8fbff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .lab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.12);
+        }
+        .lab-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .lab-card h3 { font-size: 1.08rem; color: #0f172a; margin-bottom: 8px; }
+        .lab-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; }
+        .lab-link {
+            display: block;
+            text-align: center;
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+        }
+        .lab-link:hover { background: var(--primary); color: #ffffff; }
+        .skill-item { margin-bottom: 14px; }
+        .skill-item:last-child { margin-bottom: 0; }
+        .skill-item strong { color: var(--primary); }
+        .eval-box {
+            background: #f0f7ff;
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: #1e293b;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 8px;
+        }
+        @media (max-width: 600px) {
+            .card { padding: 20px; }
+            .profile { flex-direction: column; text-align: center; }
+            .meta { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. Thông tin cá nhân -->
+        <section class="card profile">
+            <img class="avatar" src="https://github.com/lbhh6324.png" alt="Ảnh đại diện Lữ Bích Hà">
+            <div class="profile-info">
+                <h1>Lữ Bích Hà</h1>
+                <div class="meta">
+                    <span><strong>MSSV:</strong> 88242020347</span>
+                    <span><strong>Lớp học phần:</strong> [Điền mã lớp học phần]</span>
+                    <span><strong>Môn học:</strong> Phát triển ứng dụng TMĐT</span>
+                </div>
+                <a class="github-btn" href="https://github.com/lbhh6324" target="_blank" rel="noopener">GitHub Cá Nhân (@lbhh6324)</a>
+            </div>
+        </section>
+
+        <!-- 2. Giới thiệu về bài thực hành -->
+        <section class="card">
+            <h2>Giới thiệu về bài thực hành</h2>
+            <p>
+                Trong phát triển ứng dụng web hiện đại, nếu HTML đóng vai trò xây dựng khung cấu trúc và CSS đảm nhiệm phần trình bày thẩm mỹ thì JavaScript chính là yếu tố tạo nên sự sống động và khả năng tương tác tức thì cho trang web. Bộ ba bài thực hành từ Lab 08 đến Lab 10 được thực hiện nhằm rèn luyện tư duy lập trình phía trình duyệt một cách bài bản: đi từ nền tảng cú pháp, xử lý dữ liệu đến thao tác trực tiếp trên cây DOM, bắt sự kiện người dùng và tối ưu hóa giao diện với thư viện jQuery. Đây là bước đệm kỹ thuật quan trọng để xây dựng các tính năng thương mại điện tử có tính phản hồi cao và thân thiện với người dùng.
+            </p>
+        </section>
+
+        <!-- 3. Danh sách và liên kết đến các bài Lab -->
+        <section class="card">
+            <h2>Danh sách bài thực hành JavaScript</h2>
+            <div class="lab-grid">
+                <article class="lab-card">
+                    <div>
+                        <span class="lab-badge">Lab 08</span>
+                        <h3>JavaScript 1: Language Foundations</h3>
+                        <p>Cú pháp cơ bản, Browser Console, đối tượng dựng sẵn (String, Date, Math), mảng, hàm ẩn danh và hàm tạo đối tượng.</p>
+                    </div>
+                    <a class="lab-link" href="Lab08/index.html">Mở bài thực hành Lab 08 →</a>
+                </article>
+
+                <article class="lab-card">
+                    <div>
+                        <span class="lab-badge">Lab 09</span>
+                        <h3>JavaScript 2: DOM and Events</h3>
+                        <p>Truy xuất và chỉnh sửa cây DOM, duyệt nút cha – con, xử lý sự kiện chuột/tải trang, gỡ lỗi Breakpoint và kiểm tra Form.</p>
+                    </div>
+                    <a class="lab-link" href="Lab09/index.html">Mở bài thực hành Lab 09 →</a>
+                </article>
+
+                <article class="lab-card">
+                    <div>
+                        <span class="lab-badge">Lab 10</span>
+                        <h3>JavaScript 3: jQuery</h3>
+                        <p>Tích hợp jQuery, bộ chọn cơ bản và nâng cao, sự kiện, thêm phần tử DOM động, hiệu ứng animation và tải JSON qua jqXHR.</p>
+                    </div>
+                    <a class="lab-link" href="Lab10/index.html">Mở bài thực hành Lab 10 →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. Những kiến thức và kỹ năng đã học được -->
+        <section class="card">
+            <h2>Những kiến thức và kỹ năng đã học được</h2>
+            <div class="skill-item">
+                <p><strong>Lab 08 – JavaScript 1: Language Foundations:</strong> Mình đã làm quen với cách tích hợp mã JavaScript vào trang HTML, sử dụng Browser Console để kiểm tra giá trị biến và phát hiện lỗi cú pháp. Bên cạnh việc xử lý chuỗi, thời gian, phép toán và mảng dữ liệu, mình còn nắm được cách tổ chức mã nguồn gọn gàng thông qua hàm, truyền hàm ẩn danh làm tham số và xây dựng hàm tạo (Constructor) để quản lý các đối tượng dữ liệu như đơn hàng hay thông tin quốc gia.</p>
+            </div>
+            <div class="skill-item">
+                <p><strong>Lab 09 – JavaScript 2: DOM and Events:</strong> Bài thực hành giúp mình hiểu cách trình duyệt biểu diễn trang web dưới dạng cây DOM để chủ động truy xuất, thay đổi nội dung hoặc thêm mới và xóa bỏ phần tử mà không cần sửa trực tiếp mã HTML. Mình cũng thực hành lắng nghe các sự kiện chuột, sự kiện tải trang, đặt Breakpoint để gỡ lỗi luồng chạy và xây dựng cơ chế kiểm tra dữ liệu bắt buộc trên biểu mẫu trước khi gửi.</p>
+            </div>
+            <div class="skill-item">
+                <p><strong>Lab 10 – JavaScript 3: jQuery:</strong> Qua bài Lab này, mình biết cách nhúng thư viện jQuery kèm phương án dự phòng cục bộ, tận dụng các bộ chọn cơ bản lẫn bộ lọc nâng cao để rút ngắn đáng kể độ dài mã lệnh. Mình đã thực hành xâu chuỗi sự kiện, tạo hiệu ứng ẩn/hiện và chuyển động mượt mà, đồng thời kết nối lấy dữ liệu JSON từ máy chủ thông qua phương thức <code>$.get()</code> và quản lý trạng thái tải bằng đối tượng <code>jqXHR</code>.</p>
+            </div>
+        </section>
+
+        <!-- 5. Tự đánh giá sau khi hoàn thành -->
+        <section class="card">
+            <h2>Tự đánh giá sau khi hoàn thành</h2>
+            <div class="eval-box">
+                <p>
+                    Qua chuỗi bài thực hành từ Lab 08 đến Lab 10, mình đã nắm vững tư duy lập trình JavaScript từ cú pháp cơ bản, mảng và đối tượng đến thao tác DOM, bắt sự kiện và ứng dụng jQuery. Trong đó, Lab 09 về DOM và Events mang lại nhiều giá trị thực tiễn nhất nhưng cũng đòi hỏi sự cẩn trọng cao khi xử lý đồng bộ tải trang và gỡ lỗi sự kiện. Những kỹ thuật này giúp mình tự tin xây dựng các chức năng thương mại điện tử như kiểm tra hợp lệ biểu mẫu đăng ký, tính tự động giỏ hàng, tải sản phẩm qua AJAX không cần tải lại trang và tạo hiệu ứng xem trước trực quan. Thời gian tới, mình sẽ tiếp tục rèn luyện kỹ năng tối ưu mã nguồn và xử lý API phức tạp.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Lữ Bích Hà – MSSV: 88242020347 | Chương 4: JavaScript</p>
+        </footer>
+    </div>
+</body>
+</html>
