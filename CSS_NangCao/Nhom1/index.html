@@ -134,4 +134,210 @@
       color: var(--text);
       transition: all 0.22s ease;
     }
-    .ex-link
+    .ex-link:hover {
+      background: #edf4fc;
+      border-left-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(44, 110, 155, 0.12);
+    }
+    .ex-link strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+    .ex-link span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .skills-list {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .skills-list li strong {
+      color: var(--primary);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 8px 0 16px;
+    }
+    @media (max-width: 680px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+      .meta-list {
+        justify-content: center;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Thông tin cá nhân & Avatar -->
+    <header class="profile-card">
+      <div class="avatar-box">
+        <img src="images/avatar.png" alt="Ảnh đại diện Lữ Bích Hà" />
+      </div>
+      <div class="profile-info">
+        <h1>Lữ Bích Hà</h1>
+        <p class="profile-subtitle">Portfolio Thực Hành Phát Triển Ứng Dụng TMĐT – CSS Nâng Cao (Lab 07)</p>
+        <div class="meta-list">
+          <span><strong>MSSV:</strong> 88242020347</span>
+          <span><strong>Lớp học phần:</strong> [Điền mã lớp học phần]</span>
+        </div>
+        <a class="github-btn" href="https://github.com/lbhh6324" target="_blank" rel="noopener">
+          GitHub Cá Nhân: github.com/lbhh6324
+        </a>
+      </div>
+    </header>
+
+    <!-- Giới thiệu bài thực hành -->
+    <section class="section-card">
+      <h2>1. Giới thiệu về bài thực hành</h2>
+      <p>
+        Bài thực hành <strong>Lab 07: Advanced CSS – Layout</strong> được thực hiện nhằm làm chủ các kỹ thuật dàn trang, định vị phần tử và tạo hiệu ứng tương tác hiện đại bằng CSS3. Trong phát triển website thương mại điện tử, CSS nâng cao đóng vai trò then chốt giúp tổ chức bố cục đa cột khoa học, đảm bảo giao diện thích ứng linh hoạt (Responsive) trên cả máy tính lẫn điện thoại, đồng thời nâng cao trải nghiệm thị giác thông qua các hiệu ứng chuyển động mượt mà mà không cần phụ thuộc hoàn toàn vào JavaScript.
+      </p>
+    </section>
+
+    <!-- Danh sách liên kết 19 Exercise -->
+    <section class="section-card">
+      <h2>2. Danh sách bài thực hành (Exercise 7.1 – 7.19)</h2>
+
+      <div class="group-block">
+        <div class="group-title">Nhóm 1 (7.1 – 7.4): Document flow, positioning &amp; z-index</div>
+        <div class="exercise-grid">
+          <a class="ex-link" href="lab07-exercise01.html" target="_blank">
+            <strong>Exercise 7.1 – Document Flow</strong>
+            <span>Thay đổi cách hiển thị phần tử bằng thuộc tính display</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise02.html" target="_blank">
+            <strong>Exercise 7.2 – Relative Positioning</strong>
+            <span>Định vị tương đối và quan sát khoảng trống trong luồng hiển thị</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise03.html" target="_blank">
+            <strong>Exercise 7.3 – Absolute Positioning</strong>
+            <span>Định vị tuyệt đối theo phần tử cha có position</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise04.html" target="_blank">
+            <strong>Exercise 7.4 – Stacking Using Z-Index</strong>
+            <span>Kiểm soát thứ tự xếp lớp chồng nhau bằng z-index</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-title">Nhóm 2 (7.5 – 7.9): Float, clear &amp; positioning</div>
+        <div class="exercise-grid">
+          <a class="ex-link" href="lab07-exercise05.html" target="_blank">
+            <strong>Exercise 7.5 – Floating Elements</strong>
+            <span>Đẩy phần tử trôi sang phải với float: right</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise06.html" target="_blank">
+            <strong>Exercise 7.6 – Floating in a Container</strong>
+            <span>Bố trí phần tử float bên trong khối chứa</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise07.html" target="_blank">
+            <strong>Exercise 7.7 – Floating Multiple Items</strong>
+            <span>Xếp nhiều khung ảnh ngang hàng bằng float: left</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise08.html" target="_blank">
+            <strong>Exercise 7.8 – Floating and Clearing</strong>
+            <span>Ngắt dòng và kiểm soát bố cục sau phần tử float bằng clear</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise09.html" target="_blank">
+            <strong>Exercise 7.9 – Using Positioning</strong>
+            <span>Kết hợp relative &amp; absolute gắn nhãn "NEW" và chú thích lên ảnh</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-title">Nhóm 3 (7.10 – 7.13): Multi-column layout, responsive design &amp; viewport</div>
+        <div class="exercise-grid">
+          <a class="ex-link" href="lab07-exercise10.html" target="_blank">
+            <strong>Exercise 7.10 – Two-Column Layout</strong>
+            <span>Xây dựng bố cục 2 cột bằng float và margin</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise11.html" target="_blank">
+            <strong>Exercise 7.11 – Three-Column Layout</strong>
+            <span>Xây dựng bố cục 3 cột bằng positioning</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise12.html" target="_blank">
+            <strong>Exercise 7.12 &amp; 7.13 – Media Queries &amp; Viewport</strong>
+            <span>Tách stylesheet desktop/mobile, khai báo viewport và menu chọn</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-title">Nhóm 4 (7.14 – 7.18): Transforms, transitions, filters &amp; animations</div>
+        <div class="exercise-grid">
+          <a class="ex-link" href="lab07-exercise14.html" target="_blank">
+            <strong>Exercise 7.14 – Transforms</strong>
+            <span>Biến dạng phần tử với rotate, scale, translate và skew</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise15.html" target="_blank">
+            <strong>Exercise 7.15 – Transitions</strong>
+            <span>Tạo hiệu ứng chuyển màu mượt mà khi rê chuột (:hover)</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise16.html" target="_blank">
+            <strong>Exercise 7.16 – More Transitions</strong>
+            <span>Kết hợp chuyển động hai chiều trên thẻ hình ảnh</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise17.html" target="_blank">
+            <strong>Exercise 7.17 – Filters</strong>
+            <span>Áp dụng bộ lọc màu grayscale, sepia, blur, contrast trên ảnh</span>
+          </a>
+          <a class="ex-link" href="lab07-exercise18.html" target="_blank">
+            <strong>Exercise 7.18 – Animations</strong>
+            <span>Xây dựng hoạt ảnh đa bước với @keyframes và animation</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group-block">
+        <div class="group-title">Nhóm 5 (7.19): Bootstrap grid system</div>
+        <div class="exercise-grid">
+          <a class="ex-link" href="lab07-exercise19.html" target="_blank">
+            <strong>Exercise 7.19 – Using Bootstrap</strong>
+            <span>Ứng dụng hệ thống lưới 12 cột, navbar, jumbotron và panel Bootstrap 3</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kiến thức và kỹ năng đã học -->
+    <section class="section-card">
+      <h2>3. Những kiến thức và kỹ năng đã học được</h2>
+      <ul class="skills-list">
+        <li><strong>Kiểm soát Document Flow và xếp lớp:</strong> Hiểu rõ cách chuyển đổi phần tử inline/block bằng <code>display</code>, định vị bằng <code>position: relative/absolute</code> và sắp xếp thứ tự hiển thị đè nhau bằng <code>z-index</code>.</li>
+        <li><strong>Xử lý phần tử trôi với Float và Clear:</strong> Thành thạo kỹ thuật đẩy phần tử sang trái/phải với <code>float</code> và ngắt dòng chuẩn xác bằng <code>clear</code> để tránh vỡ bố cục văn bản bao quanh.</li>
+        <li><strong>Xây dựng bố cục đa cột và Responsive:</strong> Nắm vững cách chia bố cục 2 cột, 3 cột và chuyển đổi linh hoạt thành 1 cột trên thiết bị di động.</li>
+        <li><strong>Ứng dụng Media Queries và Viewport:</strong> Biết cách khai báo thẻ <code>&lt;meta name="viewport"&gt;</code> và viết luật <code>@media</code> để tối ưu giao diện lẫn thanh điều hướng cho từng kích thước màn hình.</li>
+        <li><strong>Tạo hiệu ứng tương tác CSS3:</strong> Vận dụng được <code>transform</code>, <code>transition</code>, <code>filter</code> và <code>@keyframes</code>/<code>animation</code> để tạo chuyển động mượt mà và xử lý hình ảnh trực quan.</li>
+        <li><strong>Dàn trang nhanh với Bootstrap Grid System:</strong> Sử dụng thành thạo hệ thống lưới 12 cột, cột lồng nhau (nested columns) cùng các thành phần giao diện có sẵn của Bootstrap 3.</li>
+      </ul>
+    </section>
+
+    <!-- Tự đánh giá -->
+    <section class="section-card">
+      <h2>4. Tự đánh giá sau khi hoàn thành</h2>
+      <p>
+        Qua việc hoàn thành Lab 07, em đã nắm chắc các kỹ thuật CSS nâng cao cốt lõi gồm định vị phần tử (<code>position</code>, <code>z-index</code>), chia bố cục đa cột, thiết kế đáp ứng (Media Queries, Viewport) và hệ thống lưới Bootstrap. Trong đó, nhóm bài <strong>Exercise 7.12 – 7.13</strong> mang lại nhiều giá trị thực tiễn nhất nhưng cũng đòi hỏi sự tỉ mỉ cao khi phải căn chỉnh tỷ lệ hiển thị và chuyển đổi thanh menu giữa màn hình desktop với thiết bị di động. Sự kết hợp giữa thẻ <code>viewport</code>, Media Queries và lưới 12 cột của Bootstrap chính là nền tảng vững chắc để xây dựng các trang web chuẩn responsive. Em có thể vận dụng trực tiếp kiến thức này vào website thương mại điện tử để thiết kế lưới danh mục sản phẩm nhiều cột, gắn nhãn khuyến mãi nổi bật lên góc ảnh, tạo hiệu ứng hover phóng nhẹ thẻ sản phẩm và tối ưu menu điều hướng thân thiện trên điện thoại.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Lữ Bích Hà – Học phần Phát triển Ứng dụng Thương mại điện tử (UEH)
+    </footer>
+  </div>
+</body>
+</html>
