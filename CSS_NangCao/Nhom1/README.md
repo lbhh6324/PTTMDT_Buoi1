@@ -4,7 +4,7 @@
 - **Họ và tên:** Lữ Bích Hà
 - **Mã số sinh viên:** 88242020347
 - **Lớp học phần:** 26C3INF50902701
-- **GitHub Pages (Demo trực tiếp):** 
+- **GitHub Pages (Demo trực tiếp):** https://lbhh6324.github.io/PTTMDT_Buoi1/CSS_NangCao/Nhom1/ 
 
 ## Nội dung thực hành
 Kho lưu trữ bao gồm trang mục lục `index.html` và toàn bộ mã nguồn HTML/CSS của **Lab 07 (Exercise 7.1 – 7.19)**:
