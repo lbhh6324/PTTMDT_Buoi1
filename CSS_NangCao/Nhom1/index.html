@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 07: CSS Nâng Cao - Lữ Bích Hà</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      padding: 28px 32px;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+    .student-info {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+    .student-info span {
+      display: inline-block;
+      margin-right: 20px;
+    }
+    main {
+      padding: 28px 32px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: #1e3c72;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #e1e8f0;
+      padding-bottom: 8px;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      background: #f8fafc;
+      border: 1px solid #dce4ec;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #2c3e50;
+      transition: all 0.25s ease;
+    }
+    .card:hover {
+      background: #eef4fc;
+      border-color: #2a5298;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(42, 82, 152, 0.12);
+    }
+    .card strong {
+      display: block;
+      color: #1e3c72;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .card span {
+      font-size: 0.88rem;
+      color: #5a6a7e;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      background: #f1f5f9;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BÀI TẬP CÁ NHÂN: CSS NÂNG CAO (LAB 07)</h1>
+      <div class="student-info">
+        <span><strong>Sinh viên:</strong> Lữ Bích Hà</span>
+        <span><strong>MSSV:</strong> 88242020347</span>
+        <span><strong>Lớp học phần:</strong> [Điền mã lớp học phần]</span>
+      </div>
+    </header>
+
+    <main>
+      <h2>Danh sách bài thực hành (Exercise 7.1 – 7.19)</h2>
+      <div class="exercise-grid">
+        <a class="card" href="lab07-exercise01.html" target="_blank">
+          <strong>Exercise 7.1</strong>
+          <span>Luồng hiển thị (Document Flow & display)</span>
+        </a>
+        <a class="card" href="lab07-exercise02.html" target="_blank">
+          <strong>Exercise 7.2</strong>
+          <span>Định vị tương đối (position: relative)</span>
+        </a>
+        <a class="card" href="lab07-exercise03.html" target="_blank">
+          <strong>Exercise 7.3</strong>
+          <span>Định vị tuyệt đối (position: absolute)</span>
+        </a>
+        <a class="card" href="lab07-exercise04.html" target="_blank">
+          <strong>Exercise 7.4</strong>
+          <span>Thứ tự xếp lớp chồng nhau (z-index)</span>
+        </a>
+        <a class="card" href="lab07-exercise05.html" target="_blank">
+          <strong>Exercise 7.5</strong>
+          <span>Đẩy phần tử trôi (float: right)</span>
+        </a>
+        <a class="card" href="lab07-exercise06.html" target="_blank">
+          <strong>Exercise 7.6</strong>
+          <span>Đẩy phần tử trôi trong khối chứa (float: left)</span>
+        </a>
+        <a class="card" href="lab07-exercise07.html" target="_blank">
+          <strong>Exercise 7.7</strong>
+          <span>Xếp nhiều khung ảnh ngang hàng bằng float</span>
+        </a>
+        <a class="card" href="lab07-exercise08.html" target="_blank">
+          <strong>Exercise 7.8</strong>
+          <span>Ngắt dòng bố cục (clear: left)</span>
+        </a>
+        <a class="card" href="lab07-exercise09.html" target="_blank">
+          <strong>Exercise 7.9</strong>
+          <span>Ghép nhãn "NEW" và chú thích đè lên ảnh</span>
+        </a>
+        <a class="card" href="lab07-exercise10.html" target="_blank">
+          <strong>Exercise 7.10</strong>
+          <span>Bố cục 2 cột bằng float</span>
+        </a>
+        <a class="card" href="lab07-exercise11.html" target="_blank">
+          <strong>Exercise 7.11</strong>
+          <span>Bố cục 3 cột bằng position</span>
+        </a>
+        <a class="card" href="lab07-exercise12.html" target="_blank">
+          <strong>Exercise 7.12 & 7.13</strong>
+          <span>Giao diện Responsive (Media Queries & Viewport)</span>
+        </a>
+        <a class="card" href="lab07-exercise14.html" target="_blank">
+          <strong>Exercise 7.14</strong>
+          <span>Biến dạng hình học phần tử (transform)</span>
+        </a>
+        <a class="card" href="lab07-exercise15.html" target="_blank">
+          <strong>Exercise 7.15</strong>
+          <span>Hiệu ứng chuyển đổi mượt (transition)</span>
+        </a>
+        <a class="card" href="lab07-exercise16.html" target="_blank">
+          <strong>Exercise 7.16</strong>
+          <span>Chuyển động mượt hai chiều trên thẻ ảnh</span>
+        </a>
+        <a class="card" href="lab07-exercise17.html" target="_blank">
+          <strong>Exercise 7.17</strong>
+          <span>Bộ lọc màu hình ảnh CSS3 (filter)</span>
+        </a>
+        <a class="card" href="lab07-exercise18.html" target="_blank">
+          <strong>Exercise 7.18</strong>
+          <span>Hoạt ảnh nhiều bước (@keyframes & animation)</span>
+        </a>
+        <a class="card" href="lab07-exercise19.html" target="_blank">
+          <strong>Exercise 7.19</strong>
+          <span>Hệ thống lưới 12 cột & giao diện Bootstrap 3</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      Thực hành Phát triển Ứng dụng Web Thương mại điện tử – Lab 07 (CSS Nâng Cao)
+    </footer>
+  </div>
+</body>
+</html>
