@@ -3,8 +3,8 @@
 ## Thông tin sinh viên
 - **Họ và tên:** Lữ Bích Hà
 - **Mã số sinh viên:** 88242020347
-- **Lớp học phần:** [Điền mã lớp học phần]
-- **GitHub Pages (Demo trực tiếp):** [Dán link GitHub Pages sau khi bật]
+- **Lớp học phần:** 26C3INF50902701
+- **GitHub Pages (Demo trực tiếp):** 
 
 ## Nội dung thực hành
 Kho lưu trữ bao gồm trang mục lục `index.html` và toàn bộ mã nguồn HTML/CSS của **Lab 07 (Exercise 7.1 – 7.19)**:
