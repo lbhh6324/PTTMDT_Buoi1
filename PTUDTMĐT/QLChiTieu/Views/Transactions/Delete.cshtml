@@ -1,0 +1,42 @@
+@model QLChiTieu.Models.Transaction
+@using QLChiTieu.Models
+
+@{
+    ViewData["Title"] = "Xóa giao dịch";
+}
+
+<h2 class="mb-3 text-danger">Xác nhận xóa giao dịch</h2>
+
+<div class="alert alert-warning">
+    Bạn có chắc chắn muốn xóa giao dịch này không?
+</div>
+
+<div class="card mb-3" style="max-width: 600px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Tiêu đề</dt>
+            <dd class="col-sm-8">@Model.Title</dd>
+
+            <dt class="col-sm-4">Số tiền</dt>
+            <dd class="col-sm-8">@Model.Amount.ToString("N0") đ</dd>
+
+            <dt class="col-sm-4">Loại</dt>
+            <dd class="col-sm-8">@(Model.Type == TransactionType.Income ? "Thu (Income)" : "Chi (Expense)")</dd>
+
+            <dt class="col-sm-4">Danh mục</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Category) ? "-" : Model.Category)</dd>
+
+            <dt class="col-sm-4">Ngày giao dịch</dt>
+            <dd class="col-sm-8">@Model.TransactionDate.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-4">Ghi chú</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Note) ? "-" : Model.Note)</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
