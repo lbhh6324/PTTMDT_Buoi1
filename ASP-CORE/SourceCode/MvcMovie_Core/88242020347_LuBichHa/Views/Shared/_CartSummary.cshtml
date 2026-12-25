@@ -1,0 +1,41 @@
+@model _88242020347_LuBichHa.Models.CartSummaryVm
+
+<div class="dropdown">
+    <button type="button"
+            class="nav-link text-white d-inline-flex align-items-center gap-1 border-0 bg-transparent text-nowrap"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+             viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+        </svg>
+        <span class="badge rounded-pill bg-danger">@Model.Count</span>
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-dark dropdown-menu-end p-3" style="min-width: 300px;">
+        @if (Model.Items.Any())
+        {
+            @foreach (var item in Model.Items.Take(4))
+            {
+                <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-truncate me-2">@item.Title × @item.Quantity</span>
+                    <span class="fw-semibold">@((item.Price * item.Quantity).ToString("N0"))đ</span>
+                </div>
+            }
+            <hr class="my-2" />
+            <div class="d-flex justify-content-between fw-bold mb-3">
+                <span>Tạm tính</span>
+                <span>@Model.Total.ToString("N0")đ</span>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-light btn-sm w-50" asp-controller="Cart" asp-action="Index">Giỏ hàng</a>
+                <a class="btn btn-primary btn-sm w-50" asp-controller="Cart" asp-action="Checkout">Thanh toán</a>
+            </div>
+        }
+        else
+        {
+            <div class="small text-white-50 mb-2">Giỏ hàng đang trống.</div>
+            <a class="btn btn-sm btn-outline-light w-100" asp-controller="Movies" asp-action="Index">Khám phá phim</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,184 @@
+﻿@model IEnumerable<_88242020347_LuBichHa.Models.Movie>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- Banner Carousel tự động lướt (4 ảnh) -->
+<section class="mb-4">
+    <div id="heroCarousel" class="carousel slide lens-carousel"
+         data-bs-ride="carousel" data-bs-interval="3500" data-bs-pause="hover">
+        <!-- Chấm chỉ trang (Indicators) -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0"
+                    class="active" aria-current="true" aria-label="Banner 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"
+                    aria-label="Banner 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"
+                    aria-label="Banner 3"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"
+                    aria-label="Banner 4"></button>
+        </div>
+
+        <!-- Danh sách 4 ảnh trượt -->
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <a asp-controller="Movies" asp-action="Index">
+                    <img src="~/images/banners/Across%20the%20Spider-Verse%20wallpaper%201920x1080.jpg"
+                         class="d-block w-100 lens-carousel-img"
+                         alt="CINEPATH - Spider-Man: Across the Spider-Verse" />
+                </a>
+            </div>
+            <div class="carousel-item">
+                <a asp-controller="Movies" asp-action="Index">
+                    <img src="~/images/banners/Your%20Name%20comet%20sky%20wallpaper%201920x1080.jpg"
+                         class="d-block w-100 lens-carousel-img"
+                         alt="CINEPATH - Your Name" />
+                </a>
+            </div>
+            <div class="carousel-item">
+                <a asp-controller="Movies" asp-action="Index">
+                    <img src="~/images/banners/A%20Quiet%20Place%202018%20movie%20backdrop%204k.jpg"
+                         class="d-block w-100 lens-carousel-img"
+                         alt="CINEPATH - A Quiet Place" />
+                </a>
+            </div>
+            <div class="carousel-item">
+                <a asp-controller="Movies" asp-action="Index">
+                    <img src="~/images/banners/Get%20Out%202017%20movie%20backdrop%204k.jpg"
+                         class="d-block w-100 lens-carousel-img"
+                         alt="CINEPATH - Get Out" />
+                </a>
+            </div>
+        </div>
+
+        <!-- Nút chuyển trái / phải -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Trước</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Tiếp</span>
+        </button>
+    </div>
+</section>
+
+<!-- 2. ĐIỂM NỔI BẬT THƯƠNG HIỆU -->
+<section class="row g-3 my-4 text-center">
+    <div class="col-md-4">
+        <div class="p-3 rounded-4 border h-100" style="background-color: var(--surface-1); border-color: var(--border-glow) !important;">
+            <h6 class="fw-bold mb-1" style="color: var(--vice-cyan);">Bản quyền &amp; chất lượng 4K</h6>
+            <p class="small text-muted mb-0">Đĩa Blu-ray sắc nét, âm thanh vòm sống động chuẩn rạp chiếu phim.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-3 rounded-4 border h-100" style="background-color: var(--surface-1); border-color: var(--border-glow) !important;">
+            <h6 class="fw-bold mb-1" style="color: var(--sunset-pink);">Phụ đề Việt – Anh chuẩn xác</h6>
+            <p class="small text-muted mb-0">Dịch thuật chỉn chu, kèm sách ảnh và thẻ sưu tầm ở các ấn bản giới hạn.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-3 rounded-4 border h-100" style="background-color: var(--surface-1); border-color: var(--border-glow) !important;">
+            <h6 class="fw-bold mb-1" style="color: var(--miami-peach);">Đóng gói chống sốc an toàn</h6>
+            <p class="small text-muted mb-0">Bảo vệ hộp đĩa nguyên vẹn, giao hàng tận nơi nhanh chóng.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 3. KHÁM PHÁ THEO THỂ LOẠI -->
+<section class="my-5">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+        <h3 class="fw-bold mb-0" style="color: var(--text-main);">Khám phá theo thể loại</h3>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+            <a asp-controller="Movies" asp-action="Index" asp-route-category="Tâm Lý & Nghệ Thuật"
+               class="genre-card genre-card--pink">
+                <h5 class="fw-bold mb-1">Tâm Lý &amp; Nghệ Thuật</h5>
+                <p class="small mb-0">Tác phẩm sâu lắng, giàu cảm xúc và đậm chất điện&nbsp;ảnh&nbsp;<span class="genre-arrow">→</span></p>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a asp-controller="Movies" asp-action="Index" asp-route-category="Viễn Tưởng"
+               class="genre-card genre-card--cyan">
+                <h5 class="fw-bold mb-1">Viễn Tưởng</h5>
+                <p class="small text-muted mb-0">Thế giới tương lai kỳ vĩ, hình ảnh và âm thanh choáng&nbsp;ngợp&nbsp;<span class="genre-arrow">→</span></p>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a asp-controller="Movies" asp-action="Index" asp-route-category="Hoạt Hình"
+               class="genre-card genre-card--purple">
+                <h5 class="fw-bold mb-1">Hoạt Hình</h5>
+                <p class="small text-muted mb-0">Hành trình kỳ ảo đáng sưu tầm cho mọi lứa&nbsp;tuổi&nbsp;<span class="genre-arrow">→</span></p>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a asp-controller="Movies" asp-action="Index" asp-route-category="Hành Động"
+               class="genre-card genre-card--peach">
+                <h5 class="fw-bold mb-1">Hành Động</h5>
+                <p class="small text-muted mb-0">Nhịp phim kịch tính, nhiều cú ngoặt mãn&nbsp;nhãn&nbsp;<span class="genre-arrow">→</span></p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 4. PHIM NỔI BẬT (3 MẪU MỚI NHẤT) -->
+<section class="my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h3 class="fw-bold mb-1" style="color: var(--text-main);">Phim mới phát hành</h3>
+            <p class="text-muted small mb-0">Những ấn bản đang được yêu thích tại CINEPATH</p>
+        </div>
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">
+            Xem tất cả kho phim →
+        </a>
+    </div>
+
+    <div class="row g-3 pb-5">
+        @foreach (var item in Model)
+        {
+            var catName = item.GenreObj?.Name ?? item.Genre;
+            <div class="col-md-4">
+                <div class="movie-tile">
+                    <div class="movie-tile-card">
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.ID" class="d-block movie-tile-thumb text-decoration-none">
+                            @if (!string.IsNullOrEmpty(item.PicturePath))
+                            {
+                                <img src="@item.PicturePath" alt="@item.Title" class="movie-tile-img" />
+                            }
+                            else
+                            {
+                                <div class="d-flex align-items-center justify-content-center w-100 h-100 lens-subtitle">
+                                    Chưa có ảnh phim
+                                </div>
+                            }
+                            <div class="movie-tile-overlay">@item.Title</div>
+                        </a>
+
+                        <div class="movie-tile-info">
+                            <h6 class="movie-tile-title mb-1 text-truncate">@item.Title</h6>
+                            <div class="d-flex align-items-center flex-wrap gap-2 mb-1 movie-tile-meta">
+                                @if (!string.IsNullOrWhiteSpace(catName))
+                                {
+                                    <span class="movie-tile-genre">@catName</span>
+                                }
+                                <span><span class="lens-star">★</span> @item.Rated</span>
+                            </div>
+                            <p class="movie-tile-summary mb-2">@item.Summary</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="movie-tile-price">@item.Price.ToString("N0") đ</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.ID"
+                                   class="btn btn-primary rounded-pill flex-grow-1">Thêm vào giỏ</a>
+                                <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.ID"
+                                   class="btn btn-outline-primary rounded-pill">Xem</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

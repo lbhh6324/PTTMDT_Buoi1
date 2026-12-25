@@ -1,0 +1,64 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Http
+@using System.Text.Json
+@using _88242020347_LuBichHa.Models
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav">
+@{
+    var cartJson = Context.Session.GetString("CINEPATH_CART");
+    var rawItems = string.IsNullOrEmpty(cartJson)
+        ? new List<JsonElement>()
+        : JsonSerializer.Deserialize<List<JsonElement>>(cartJson) ?? new();
+
+    var items = rawItems.Select(x =>
+    {
+        var qty = x.TryGetProperty("Quantity", out var q) && q.ValueKind == JsonValueKind.Number ? q.GetInt32() : 1;
+        var price = x.TryGetProperty("Price", out var p) && p.ValueKind == JsonValueKind.Number ? p.GetDecimal() : 0m;
+        var title = x.TryGetProperty("Title", out var t) && t.ValueKind == JsonValueKind.String
+            ? (t.GetString() ?? "Sản phẩm")
+            : (x.TryGetProperty("Name", out var n) && n.ValueKind == JsonValueKind.String ? (n.GetString() ?? "Sản phẩm") : "Sản phẩm");
+
+        return new CartSummaryItemVm
+        {
+            Title = title,
+            Quantity = qty,
+            Price = price
+        };
+    }).ToList();
+
+    var summaryVm = new CartSummaryVm
+    {
+        Count = items.Sum(i => i.Quantity),
+        Total = items.Sum(i => i.Price * i.Quantity),
+        Items = items
+    };
+}
+<li class="nav-item">
+    @await Html.PartialAsync("_CartSummary", summaryVm)
+</li>
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Quản lý tài khoản">
+            Xin chào, @User.Identity?.Name!
+        </a>
+    </li>
+    <li class="nav-item">
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Movies", new { area = "" })">
+            <button type="submit" class="nav-link btn btn-link">Đăng xuất</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Đăng ký</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+    </li>
+}
+</ul>

@@ -1,0 +1,101 @@
+@model _88242020347_LuBichHa.Models.Movie
+
+@{
+    ViewData["Title"] = "Chi tiết phim";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="fw-bold mb-0" style="color: var(--text-main);">Chi tiết phim</h1>
+</div>
+<hr />
+
+<div class="card rounded-4 border shadow-sm overflow-hidden"
+     style="background-color: var(--surface-1); border-color: var(--border-glow) !important;">
+    <div class="row g-0">
+        <!-- Cột trái: Ảnh phim 16:9 -->
+        <div class="col-lg-6 p-4 d-flex align-items-center justify-content-center"
+             style="background-color: var(--surface-2);">
+            @if (!string.IsNullOrEmpty(Model.PicturePath))
+            {
+                <img src="@Model.PicturePath" alt="@Model.Title"
+                     class="w-100 rounded-3 border shadow-sm"
+                     style="aspect-ratio: 16 / 9; object-fit: cover; border-color: var(--border-glow) !important;" />
+            }
+            else
+            {
+                <div class="w-100 rounded-3 border d-flex align-items-center justify-content-center text-muted"
+                     style="aspect-ratio: 16 / 9; background-color: var(--surface-1); border-color: var(--border-glow) !important;">
+                    <span>Chưa có ảnh phim</span>
+                </div>
+            }
+        </div>
+
+        <!-- Cột phải: Thông tin phim -->
+        <div class="col-lg-6 p-4 d-flex flex-column">
+            <div class="mb-2">
+                <span class="badge rounded-pill px-3 py-2 fw-bold"
+                      style="background-color: var(--neon-purple); color: var(--ocean-night);">
+                    @(Model.GenreObj?.Name ?? Model.Genre)
+                </span>
+            </div>
+
+            <h2 class="fw-bold mb-2" style="color: var(--text-main);">
+                @Html.DisplayFor(model => model.Title)
+            </h2>
+
+            <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                <span class="fw-bold fs-4" style="color: var(--miami-peach);">
+                    @Model.Price.ToString("N0") đ
+                </span>
+                <span class="fw-semibold" style="color: var(--text-main);">
+                    <span style="color: var(--miami-peach);">★</span> @Html.DisplayFor(model => model.Rated)
+                </span>
+            </div>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-4 text-muted">
+                    @Html.DisplayNameFor(model => model.Summary)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Summary)
+                </dd>
+
+                <dt class="col-sm-4 text-muted">
+                    @Html.DisplayNameFor(model => model.ReleaseDate)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.ReleaseDate)
+                </dd>
+
+                <dt class="col-sm-4 text-muted">
+                    Thể loại
+                </dt>
+                <dd class="col-sm-8">
+                    @(Model.GenreObj?.Name ?? Model.Genre)
+                </dd>
+
+                <dt class="col-sm-4 text-muted">
+                    @Html.DisplayNameFor(model => model.Rated)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Rated)
+                </dd>
+            </dl>
+
+            <div class="mt-auto d-flex flex-wrap gap-2">
+                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model?.ID"
+                   class="btn btn-primary rounded-pill px-4">
+                    Thêm vào giỏ
+                </a>
+                <a asp-action="Edit" asp-route-id="@Model?.ID"
+                   class="btn btn-outline-primary rounded-pill px-4">
+                    Sửa
+                </a>
+                <a asp-action="Index"
+                   class="btn btn-secondary rounded-pill px-4">
+                    ← Quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

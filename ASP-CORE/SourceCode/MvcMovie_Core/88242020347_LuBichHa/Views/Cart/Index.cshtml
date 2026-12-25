@@ -1,0 +1,67 @@
+@model List<_88242020347_LuBichHa.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<h2>Giỏ Hàng</h2>
+<hr />
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Giỏ hàng của bạn đang trống. <a asp-controller="Movies" asp-action="Index" class="alert-link">Tiếp tục chọn phim</a>!
+    </div>
+}
+else
+{
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Poster phim</th>
+                <th>Tên phim</th>
+                <th>Đơn giá</th>
+                <th style="width: 160px;">Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Xóa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.PicturePath))
+                        {
+                            <img src="@item.PicturePath" alt="@item.Title" style="width: 112px; height: 63px; object-fit: cover; border-radius: 8px;" />
+                        }
+                    </td>
+                    <td><strong>@item.Title</strong></td>
+                    <td>@item.Price.ToString("N0") đ</td>
+                    <td>
+                        <form asp-action="UpdateQuantity" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@item.MovieID" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control form-control-sm" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Lưu</button>
+                        </form>
+                    </td>
+                    <td class="text-danger fw-bold">@item.Total.ToString("N0") đ</td>
+                    <td>
+                        <a asp-action="Remove" asp-route-id="@item.MovieID" class="btn btn-sm btn-outline-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-end fw-bold fs-5">Tổng cộng:</td>
+                <td colspan="2" class="text-danger fw-bold fs-5">@(((decimal)ViewBag.GrandTotal).ToString("N0")) đ</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-between mt-3">
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-secondary">← Tiếp tục mua sắm</a>
+        <a asp-action="Checkout" class="btn btn-success btn-lg">Tiến hành đặt hàng →</a>
+    </div>
+}

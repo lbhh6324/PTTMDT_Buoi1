@@ -1,0 +1,77 @@
+@model _88242020347_LuBichHa.Models.ShippingDetail
+@{
+    ViewData["Title"] = "Thanh toán & Giao hàng";
+    var cart = ViewBag.Cart as List<_88242020347_LuBichHa.Models.CartItem>;
+}
+
+<h2>Thông Tin Giao Hàng & Đặt Mua Phim</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h5 class="mb-3 text-primary">Thông tin người nhận</h5>
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="ReceiverName" class="form-label fw-bold"></label>
+                    <input asp-for="ReceiverName" class="form-control" placeholder="VD: Lữ Bích Hà" />
+                    <span asp-validation-for="ReceiverName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label fw-bold"></label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="VD: 0901234567" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label fw-bold"></label>
+                    <textarea asp-for="Address" class="form-control" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, TP.HCM"></textarea>
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Note" class="form-label fw-bold"></label>
+                    <textarea asp-for="Note" class="form-control" rows="2" placeholder="VD: Giao giờ hành chính, bọc chống sốc kỹ, kèm ghi chú nhận hàng..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg w-100">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4 bg-light">
+            <h5 class="mb-3 text-primary">Tóm tắt đơn hàng</h5>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Tên phim</th>
+                        <th>SL</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (cart != null)
+                    {
+                        foreach (var item in cart)
+                        {
+                            <tr>
+                                <td>@item.Title</td>
+                                <td>x @item.Quantity</td>
+                                <td class="text-end">@item.Total.ToString("N0") đ</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="2" class="fs-5">Tổng thanh toán:</th>
+                        <th class="text-end text-danger fs-5">@(((decimal)ViewBag.GrandTotal).ToString("N0")) đ</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,244 @@
+﻿@inject _88242020347_LuBichHa.Data.ApplicationDbContext DbContext
+@{
+    var navGenres = DbContext.Genres
+        .OrderBy(g => g.Name)
+        .Select(g => g.Name)
+        .ToList()
+        .Where(name => !string.IsNullOrWhiteSpace(name))
+        .ToList();
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CINEPATH</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_88242020347_LuBichHa.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light lens-navbar border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">CINEPATH</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Movies" asp-action="Index">Bộ Sưu Tập Phim</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold" href="#" id="danhMucDropdown"
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Thể Loại
+                            </a>
+                            <ul class="dropdown-menu lens-dropdown-menu" aria-labelledby="danhMucDropdown">
+                                @foreach (var genreName in navGenres)
+                                {
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Movies" asp-action="Index"
+                                        asp-route-category="@genreName" asp-fragment="collection">@genreName</a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Cart" asp-action="MyOrders">Đơn Hàng</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        @{
+            var currentArea = ViewContext.RouteData.Values["area"]?.ToString();
+            var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+            var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+            var pageTitle = ViewData["Title"]?.ToString();
+            var selectedCategory = Context.Request.Query["category"].ToString();
+
+            var isHomePage = string.IsNullOrEmpty(currentArea)
+                             && string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
+                             && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+        }
+
+        @if (!isHomePage)
+        {
+            <nav aria-label="breadcrumb" class="lens-breadcrumb-wrap">
+                <ol id="siteBreadcrumb" class="breadcrumb lens-breadcrumb mb-0">
+                    <li class="breadcrumb-item">
+                        <a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    </li>
+
+                    @if (string.Equals(currentArea, "Identity", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (currentPage != null && currentPage.StartsWith("/Account/Manage", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (string.Equals(currentPage, "/Account/Manage/Index", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <li class="breadcrumb-item active" aria-current="page">Quản lý tài khoản</li>
+                            }
+                            else
+                            {
+                                <li class="breadcrumb-item">
+                                    <a asp-area="Identity" asp-page="/Account/Manage/Index">Quản lý tài khoản</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">@(string.IsNullOrWhiteSpace(pageTitle) ? "Cài đặt" : pageTitle)</li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">@(string.IsNullOrWhiteSpace(pageTitle) ? "Tài khoản" : pageTitle)</li>
+                        }
+                    }
+                    else if (string.Equals(currentController, "Movies", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (!string.IsNullOrWhiteSpace(selectedCategory))
+                            {
+                                <li class="breadcrumb-item">
+                                    <a asp-area="" asp-controller="Movies" asp-action="Index">Bộ sưu tập phim</a>
+                                </li>
+                                <li class="breadcrumb-item active" aria-current="page">@selectedCategory</li>
+                            }
+                            else
+                            {
+                                <li class="breadcrumb-item active" aria-current="page">Bộ sưu tập phim</li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="breadcrumb-item">
+                                <a asp-area="" asp-controller="Movies" asp-action="Index">Bộ sưu tập phim</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">@(string.IsNullOrWhiteSpace(pageTitle) ? currentAction : pageTitle)</li>
+                        }
+                    }
+                    else if (string.Equals(currentController, "Genres", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Thể loại phim</li>
+                        }
+                        else
+                        {
+                            <li class="breadcrumb-item">
+                                <a asp-area="" asp-controller="Genres" asp-action="Index">Thể loại phim</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">@(string.IsNullOrWhiteSpace(pageTitle) ? currentAction : pageTitle)</li>
+                        }
+                    }
+                    else if (string.Equals(currentController, "Cart", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+                        }
+                        else if (string.Equals(currentAction, "MyOrders", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <li class="breadcrumb-item active" aria-current="page">Đơn hàng của tôi</li>
+                        }
+                        else
+                        {
+                            <li class="breadcrumb-item">
+                                <a asp-area="" asp-controller="Cart" asp-action="Index">Giỏ hàng</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">@(string.IsNullOrWhiteSpace(pageTitle) ? currentAction : pageTitle)</li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="breadcrumb-item active" aria-current="page">@(string.IsNullOrWhiteSpace(pageTitle) ? currentController : pageTitle)</li>
+                    }
+                </ol>
+            </nav>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="lens-footer mt-auto">
+        <div class="container py-5">
+            <div class="row g-4">
+                <!-- Cột 1: Thương hiệu -->
+                <div class="col-lg-4 col-md-6">
+                    <a class="lens-footer-brand text-decoration-none d-inline-block mb-2"
+                       asp-area="" asp-controller="Home" asp-action="Index">
+                        CINEPATH
+                    </a>
+                    <p class="lens-footer-text mb-3">
+                        Cửa hàng đĩa phim Blu-ray và bản sưu tầm chọn lọc cho người yêu điện ảnh. Hình ảnh sắc nét, phụ đề chuẩn, giao hàng tận nơi.
+                    </p>
+                    <p class="lens-footer-note mb-0">
+                        Mở cửa: 08:30 – 21:30 (Thứ 2 – Chủ nhật)
+                    </p>
+                </div>
+
+                <!-- Cột 2: Liên kết nhanh -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="lens-footer-heading">Liên kết</h6>
+                    <ul class="list-unstyled lens-footer-links mb-0">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li><a asp-area="" asp-controller="Movies" asp-action="Index">Bộ sưu tập phim</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Thể loại phim -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="lens-footer-heading">Thể loại phim</h6>
+                    <ul class="list-unstyled lens-footer-links mb-0">
+                        <li>
+                            <a asp-area="" asp-controller="Movies" asp-action="Index"
+                               asp-route-category="Tâm Lý & Nghệ Thuật" asp-fragment="collection">Tâm Lý &amp; Nghệ Thuật</a>
+                        </li>
+                        <li>
+                            <a asp-area="" asp-controller="Movies" asp-action="Index"
+                               asp-route-category="Viễn Tưởng" asp-fragment="collection">Viễn Tưởng</a>
+                        </li>
+                        <li>
+                            <a asp-area="" asp-controller="Movies" asp-action="Index"
+                               asp-route-category="Hoạt Hình" asp-fragment="collection">Hoạt Hình</a>
+                        </li>
+                        <li>
+                            <a asp-area="" asp-controller="Movies" asp-action="Index"
+                               asp-route-category="Hành Động & Giật Gân" asp-fragment="collection">Hành Động &amp; Giật Gân</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Liên hệ -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="lens-footer-heading">Liên hệ &amp; Hỗ trợ</h6>
+                    <ul class="list-unstyled lens-footer-contact mb-0">
+                        <li><strong>Hotline:</strong> 0900 123 456</li>
+                        <li><strong>Email:</strong> support@cinepath.vn</li>
+                        <li><strong>Địa chỉ:</strong> TP. Hồ Chí Minh, Việt Nam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="lens-footer-divider my-4" />
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 lens-footer-bottom">
+                <span>&copy; @DateTime.Now.Year – 88242020347 – Lữ Bích Hà – CINEPATH. Đã đăng ký bản quyền.</span>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,70 @@
+@model _88242020347_LuBichHa.Models.Movie
+
+@{
+    ViewData["Title"] = "Xóa phim";
+}
+
+<h1>Xóa phim</h1>
+
+<h3>Bạn có chắc chắn muốn xóa phim này không?</h3>
+<div>
+    <h4>Thông tin phim</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Summary)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Summary)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.ReleaseDate)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.ReleaseDate)
+        </dd>
+        <dt class="col-sm-3">
+            Thể loại
+        </dt>
+        <dd class="col-sm-9">
+            @(Model.GenreObj?.Name ?? Model.Genre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Price)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.Price.ToString("N0") đ
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Rated)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Rated)
+        </dd>
+        <dt class="col-sm-3">
+            Poster phim
+        </dt>
+        <dd class="col-sm-9">
+            @if (!string.IsNullOrEmpty(Model.PicturePath))
+            {
+                <img src="@Model.PicturePath" alt="@Model.Title" style="max-width: 160px; border-radius: 10px;" class="border" />
+            }
+            else
+            {
+                <span>Chưa có poster</span>
+            }
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Xóa" class="btn btn-primary" /> |
+        <a asp-action="Index">← Quay lại danh sách</a>
+    </form>
+</div>

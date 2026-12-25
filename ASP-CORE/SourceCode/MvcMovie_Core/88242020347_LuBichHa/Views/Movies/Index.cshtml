@@ -1,0 +1,150 @@
+@model IEnumerable<_88242020347_LuBichHa.Models.Movie>
+
+@{
+    ViewData["Title"] = "Bộ sưu tập phim";
+    var categories = Model
+        .Select(m => !string.IsNullOrWhiteSpace(m.GenreObj?.Name) ? m.GenreObj.Name : m.Genre)
+        .Where(c => !string.IsNullOrWhiteSpace(c))
+        .Distinct()
+        .ToList();
+}
+
+<!-- Tiêu đề bộ sưu tập, nút thêm & bộ lọc thể loại -->
+<section id="collection" class="mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+        <div>
+            <h2 class="mb-1">Bộ Sưu Tập Phim</h2>
+            <p class="lens-subtitle mb-0">Hiện có @Model.Count() phim</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="d-flex flex-wrap gap-2" id="categoryFilters">
+                <button type="button" class="lens-filter-btn active" data-filter="all">Tất cả</button>
+                @foreach (var cat in categories)
+                {
+                    <button type="button" class="lens-filter-btn" data-filter="@cat">@cat</button>
+                }
+            </div>
+            <a asp-action="Create" class="btn btn-primary btn-sm rounded-pill px-3 py-2 ms-sm-2">
+                + Thêm phim mới
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Chưa có phim nào. Hãy bấm <strong>+ Thêm phim mới</strong> để bắt đầu.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 pb-5" id="productGrid">
+            @foreach (var item in Model)
+            {
+                var catName = item.GenreObj?.Name ?? "";
+                <div class="col product-item" data-category="@catName">
+                    <div class="movie-tile">
+                        <div class="movie-tile-card">
+                            <a asp-action="Details" asp-route-id="@item.ID" class="d-block movie-tile-thumb text-decoration-none">
+                                @if (!string.IsNullOrEmpty(item.PicturePath))
+                                {
+                                    <img src="@item.PicturePath" alt="@item.Title" class="movie-tile-img" />
+                                }
+                                else
+                                {
+                                    <div class="d-flex align-items-center justify-content-center w-100 h-100 lens-subtitle">
+                                        Chưa có ảnh phim
+                                    </div>
+                                }
+                                <div class="movie-tile-overlay">@item.Title</div>
+                            </a>
+
+                            <div class="movie-tile-info">
+                                <h6 class="movie-tile-title mb-1 text-truncate">@item.Title</h6>
+                                <div class="d-flex align-items-center flex-wrap gap-2 mb-1 movie-tile-meta">
+                                    @if (!string.IsNullOrWhiteSpace(catName))
+                                    {
+                                        <span class="movie-tile-genre">@catName</span>
+                                    }
+                                    <span><span class="lens-star">★</span> @item.Rated</span>
+                                </div>
+                                <p class="movie-tile-summary mb-2">@item.Summary</p>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="movie-tile-price">@item.Price.ToString("N0") đ</span>
+                                </div>
+                                <div class="d-flex gap-2 mb-2">
+                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.ID"
+                                       class="btn btn-primary rounded-pill flex-grow-1">Thêm vào giỏ</a>
+                                    <a asp-action="Details" asp-route-id="@item.ID"
+                                       class="btn btn-outline-primary rounded-pill">Xem</a>
+                                </div>
+                                <div class="pt-1 border-top d-flex justify-content-end gap-2 small" style="border-color: rgba(188, 108, 255, 0.22) !important;">
+                                    <a asp-action="Edit" asp-route-id="@item.ID" class="text-decoration-none">Sửa</a>
+                                    <span class="text-muted">|</span>
+                                    <a asp-action="Delete" asp-route-id="@item.ID" class="text-decoration-none" style="color: var(--sunset-pink);">Xóa</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        const filterButtons = document.querySelectorAll('#categoryFilters .lens-filter-btn');
+        const productItems = document.querySelectorAll('#productGrid .product-item');
+
+        function applyFilter(selected) {
+            const target = (selected || 'all').toLowerCase();
+
+            filterButtons.forEach(b => {
+                b.classList.toggle('active', b.dataset.filter.toLowerCase() === target);
+            });
+
+            productItems.forEach(item => {
+                const cat = (item.dataset.category || '').toLowerCase();
+                const match = target === 'all' || cat === target;
+                item.classList.toggle('d-none', !match);
+            });
+
+            const bc = document.getElementById('siteBreadcrumb');
+            if (bc) {
+                bc.innerHTML = '<li class="breadcrumb-item"><a href="/">Trang chủ</a></li>';
+                if (target === 'all') {
+                    const activeLi = document.createElement('li');
+                    activeLi.className = 'breadcrumb-item active';
+                    activeLi.setAttribute('aria-current', 'page');
+                    activeLi.textContent = 'Bộ sưu tập phim';
+                    bc.appendChild(activeLi);
+                } else {
+                    const midLi = document.createElement('li');
+                    midLi.className = 'breadcrumb-item';
+                    midLi.innerHTML = '<a href="/Movies">Bộ sưu tập phim</a>';
+                    bc.appendChild(midLi);
+
+                    const activeLi = document.createElement('li');
+                    activeLi.className = 'breadcrumb-item active';
+                    activeLi.setAttribute('aria-current', 'page');
+                    activeLi.textContent = selected;
+                    bc.appendChild(activeLi);
+                }
+            }
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+        });
+
+        const urlCategory = new URLSearchParams(window.location.search).get('category');
+        if (urlCategory) {
+            applyFilter(urlCategory);
+            const section = document.getElementById('collection');
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+}
